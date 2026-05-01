@@ -4,12 +4,23 @@ import "./styles/RecipeModal.css";
 const RecipeModal = ({ recipe, onClose }) => {
   if (!recipe) return null;
 
-  
-  const youtubeLinks = {
-    "Chicken Mandi": "https://www.youtube.com/watch?v=1-SJGQ2HLp8"
-  };
+  let videoUrl = null;
 
-  const videoUrl = recipe.strYoutube || youtubeLinks[recipe.strMeal];
+  if (
+    recipe.strYoutube &&
+    recipe.strYoutube.trim() !== "" &&
+    recipe.strYoutube.includes("youtube.com")
+  ) {
+    videoUrl = recipe.strYoutube;
+  } else if (recipe.strMeal === "Chicken Mandi") {
+    videoUrl =
+      "https://www.youtube.com/watch?v=rrCmjaO9pEE";
+  } else if (recipe.strMeal === "Chicken Handi") {
+    videoUrl =
+      "https://www.youtube.com/results?search_query=how+to+make+chicken+handi";
+  } else {
+    videoUrl = `https://www.youtube.com/results?search_query=${recipe.strMeal}+recipe`;
+  }
 
   const ingredients = [];
   for (let i = 1; i <= 20; i++) {
@@ -34,11 +45,11 @@ const RecipeModal = ({ recipe, onClose }) => {
   return (
     <div className="modal" onClick={handleOverlayClick}>
       <div className="modal-full" onClick={(e) => e.stopPropagation()}>
-        
-        <button className="close-btn" onClick={onClose}>×</button>
+        <button className="close-btn" onClick={onClose}>
+          ×
+        </button>
 
         <div className="modal-body">
-          
           <div className="modal-image">
             <img src={recipe.strMealThumb} alt={recipe.strMeal} />
           </div>
@@ -46,8 +57,12 @@ const RecipeModal = ({ recipe, onClose }) => {
           <div className="modal-details">
             <h2>{recipe.strMeal}</h2>
 
-            <p><strong>Category:</strong> {recipe.strCategory}</p>
-            <p><strong>Area:</strong> {recipe.strArea}</p>
+            <p>
+              <strong>Category:</strong> {recipe.strCategory}
+            </p>
+            <p>
+              <strong>Area:</strong> {recipe.strArea}
+            </p>
 
             <div className="ingredients-section">
               <h3>Ingredients</h3>
@@ -67,7 +82,6 @@ const RecipeModal = ({ recipe, onClose }) => {
               </ol>
             </div>
 
-            {/* ✅ YouTube Button */}
             {videoUrl && (
               <a
                 href={videoUrl}
@@ -78,7 +92,6 @@ const RecipeModal = ({ recipe, onClose }) => {
                 ▶ Watch on YouTube
               </a>
             )}
-
           </div>
         </div>
       </div>

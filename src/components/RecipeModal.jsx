@@ -4,6 +4,13 @@ import "./styles/RecipeModal.css";
 const RecipeModal = ({ recipe, onClose }) => {
   if (!recipe) return null;
 
+  // 🔥 Fallback YouTube links
+  const youtubeLinks = {
+    "Chicken Mandi": "https://www.youtube.com/watch?v=1-SJGQ2HLp8"
+  };
+
+  const videoUrl = recipe.strYoutube || youtubeLinks[recipe.strMeal];
+
   const ingredients = [];
   for (let i = 1; i <= 20; i++) {
     const ing = recipe[`strIngredient${i}`];
@@ -60,18 +67,19 @@ const RecipeModal = ({ recipe, onClose }) => {
               </ol>
             </div>
 
-            {recipe.strYoutube && (
+            {/* ✅ YouTube Button */}
+            {videoUrl && (
               <a
-                href={recipe.strYoutube}
+                href={videoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="youtube-link"
               >
                 ▶ Watch on YouTube
               </a>
             )}
-          </div>
 
+          </div>
         </div>
       </div>
     </div>

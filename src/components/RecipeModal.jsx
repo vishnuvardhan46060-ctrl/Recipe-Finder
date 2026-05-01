@@ -4,7 +4,7 @@ import "./styles/RecipeModal.css";
 const RecipeModal = ({ recipe, onClose }) => {
   if (!recipe) return null;
 
-  // 🔥 Fallback YouTube links
+  
   const youtubeLinks = {
     "Chicken Mandi": "https://www.youtube.com/watch?v=1-SJGQ2HLp8"
   };
